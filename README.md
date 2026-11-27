@@ -18,9 +18,10 @@ jobs:
 
       - name: Setup Arduino STM32 Core (Roger Clark)
         run: |
-          mkdir -p ~/Arduino/hardware
-          git clone --depth 1 https://github.com ~/Arduino/hardware/Arduino_STM32
-          arduino-cli config init
+          arduino-cli config init --overwrite
+          arduino-cli config set directories.user $HOME/Arduino
+          mkdir -p $HOME/Arduino/hardware
+          git clone --depth 1 https://github.com $HOME/Arduino/hardware/Arduino_STM32
           arduino-cli core update-index
           arduino-cli core install arduino:sam
 
@@ -36,4 +37,3 @@ jobs:
         with:
           name: STM32-MIDI-Firmware-BIN
           path: ./build/*.bin
-# midi-stm32
