@@ -21,7 +21,7 @@ jobs:
           arduino-cli config init --overwrite
           arduino-cli config set directories.user $HOME/Arduino
           mkdir -p $HOME/Arduino/hardware
-          git clone --depth 1 https://github.com/$HOME/Arduino/hardware/Arduino_STM32
+          git clone --depth 1 https://github.com $HOME/Arduino/hardware/Arduino_STM32
           arduino-cli core update-index
           arduino-cli core install arduino:sam
 
