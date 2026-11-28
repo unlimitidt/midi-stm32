@@ -1,4 +1,5 @@
-name: Build STM32F103 BIN
+name: .github/workflows/compile.yml
+
 
 on: [push, workflow_dispatch]
 
