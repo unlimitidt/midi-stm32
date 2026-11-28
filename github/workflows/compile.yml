@@ -31,4 +31,3 @@ jobs:
         with:
           name: firmware-stm32-midi
           path: ./build/*.bin
-
