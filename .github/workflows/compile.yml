@@ -22,6 +22,7 @@ jobs:
           mkdir -p ~/Arduino/hardware/Arduino_STM32
           git clone --depth 1 https://github.com ~/Arduino/hardware/Arduino_STM32
 
+
       - name: Compile Sketch to BIN
         run: |
           arduino-cli compile --fqbn Arduino_STM32:STM32F1:genericSTM32F103C:device_variant=STM32F103C8,upload_method=serialMethod,cpu_speed=speed_72mhz,opt=osstd --output-dir ./build ./firmware
