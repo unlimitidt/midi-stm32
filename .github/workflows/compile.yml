@@ -9,6 +9,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      - name: Download Roger Clark STM32 Core
+        uses: actions/checkout@v4
+        with:
+          repository: rogerclarkmelbourne/Arduino_STM32
+          path: stm32-core
+
       - name: Setup Arduino CLI
         uses: arduino/setup-arduino-cli@v2
 
@@ -16,12 +22,42 @@ jobs:
         run: |
           arduino-cli core update-index
           arduino-cli core install arduino:sam
+          mkdir -p ~/Arduino/hardware/Arduino_STM32
+          cp -r stm32-core/* ~/Arduino/hardware/Arduino_STM32/
+
+      - name: Compile Sketch to BIN
+        run: |
+          arduino-cli compile --fqbn Arduino_STM32:STM32F1:genericSTM32F103C:device_variant=STM32F103C8,upload_method=serialMethod,cpu_speed=speed_72mhz,opt=osstd --output-dir ./build ./firmware
+
+      - name: Upload BIN File
+        uses: actions/upload-artifact@v4
+        with:
+    name: Build STM32F103 BIN
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
       - name: Download Roger Clark STM32 Core
-        run: |
-          mkdir -p ~/Arduino/hardware/Arduino_STM32
-          git clone --depth 1 https://github.com ~/Arduino/hardware/Arduino_STM32
+        uses: actions/checkout@v4
+        with:
+          repository: rogerclarkmelbourne/Arduino_STM32
+          path: stm32-core
 
+      - name: Setup Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install ARM Compiler Toolchain
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:sam
+          mkdir -p ~/Arduino/hardware/Arduino_STM32
+          cp -r stm32-core/* ~/Arduino/hardware/Arduino_STM32/
 
       - name: Compile Sketch to BIN
         run: |
@@ -32,4 +68,5 @@ jobs:
         with:
           name: firmware-stm32-midi
           path: ./build/*.bin
-
+      name: firmware-stm32-midi
+          path: ./build/*.bin
